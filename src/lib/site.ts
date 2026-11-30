@@ -30,6 +30,7 @@ export const NAV_LINKS = [
   { label: "Features", href: "/#features" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Community", href: "/community" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -42,6 +43,7 @@ export const FOOTER_LINKS = {
   ],
   Company: [
     { label: "About", href: "/about" },
+    { label: "Community", href: "/community" },
     { label: "Contact", href: "/contact" },
   ],
   Legal: [

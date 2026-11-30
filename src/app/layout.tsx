@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PageLoader } from "@/components/PageLoader";
+import RouteScrollReset from "@/components/RouteScrollReset";
 import { JsonLd } from "@/components/JsonLd";
 import { OG_IMAGE, SITE } from "@/lib/site";
 import { siteJsonLd } from "@/lib/seo";
@@ -150,6 +151,7 @@ export default function RootLayout({
             Skip to content
           </a>
           <PageLoader />
+          <RouteScrollReset />
           <Header />
           <main className="flex-1" id="main">{children}</main>
           <Footer />
