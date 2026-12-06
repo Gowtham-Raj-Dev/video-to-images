@@ -70,6 +70,7 @@ export const NETWORK_LINKS: readonly { label: string; href: string; title?: stri
   { label: "ILoveConvert", href: "https://iloveconvert.codelove.in", title: "Free online file, image & developer converters" },
   { label: "Webly – Website Tools", href: "https://webly.codelove.in", title: "Free website tools: analytics, SEO audit & site checks" },
   { label: "Minisites – Small Website", href: "https://minisites.codelove.in", title: "Free small website builder — your own site at minisites.codelove.in/yourname" },
+  { label: "Noise Remover", href: "https://noiseremover.codelove.in", title: "Free AI noise remover & audio tools: clean voice, cut, join, convert" },
 ];
 
 /** Guides on the main CodeLove site that cover what this site's tools do. */
