@@ -12,6 +12,7 @@ export function ImageResizeWorkspace() {
   const [maintainRatio, setMaintainRatio] = useState<boolean>(true);
   const [originalRatio, setOriginalRatio] = useState<number>(1);
   const [quality, setQuality] = useState<number>(0.8);
+  const [fit, setFit] = useState<'crop' | 'pad' | 'stretch'>('crop');
   const imageRef = useRef<HTMLImageElement>(null);
 
   const handleDrop = (e: React.DragEvent) => {
@@ -74,10 +75,27 @@ export function ImageResizeWorkspace() {
     
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    
-    ctx.drawImage(img, 0, 0, width, height);
-    
+
     let exportType = file.type || 'image/jpeg';
+    // When the new size has a different shape, crop to fill (default) or add borders instead of stretching.
+    const srcRatio = img.width / img.height;
+    const dstRatio = width / height;
+    const sameShape = Math.abs(srcRatio - dstRatio) < 0.01;
+    if (sameShape || fit === 'stretch') {
+      ctx.drawImage(img, 0, 0, width, height);
+    } else if (fit === 'crop') {
+      let sw = img.width, sh = img.height;
+      if (srcRatio > dstRatio) sw = img.height * dstRatio; else sh = img.width / dstRatio;
+      ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, width, height);
+    } else {
+      // 'pad': whole image inside, borders around it (white for JPEG, transparent otherwise)
+      if (exportType === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height); }
+      const scale = Math.min(width / img.width, height / img.height);
+      const dw = img.width * scale, dh = img.height * scale;
+      ctx.drawImage(img, (width - dw) / 2, (height - dh) / 2, dw, dh);
+    }
+    URL.revokeObjectURL(url);
+
     // Convert PNG to WEBP to support quality compression while maintaining transparency
     if (exportType === 'image/png') {
         exportType = 'image/webp';
@@ -223,6 +241,32 @@ export function ImageResizeWorkspace() {
                 />
                 Maintain aspect ratio
               </label>
+
+              {!maintainRatio && Math.abs(width / height - originalRatio) > 0.01 && (
+                <div>
+                  <label className="text-sm font-medium mb-2 block">New shape is different from the image</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {([
+                      { v: 'crop', label: 'Crop to fill' },
+                      { v: 'pad', label: 'Add borders' },
+                      { v: 'stretch', label: 'Stretch' },
+                    ] as const).map(o => (
+                      <button
+                        key={o.v}
+                        onClick={() => setFit(o.v)}
+                        disabled={status !== "idle"}
+                        className={`py-2 px-2 text-xs rounded-md border transition-colors ${
+                          fit === o.v
+                            ? 'border-accent bg-accent/10 text-accent font-medium'
+                            : 'border-[color:var(--border)] hover:border-[color:var(--fg)] text-muted hover:text-[color:var(--fg)]'
+                        }`}
+                      >
+                        {o.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="pt-4 mt-2 border-t border-[color:var(--border)]">
                 <label className="text-sm font-medium mb-3 flex items-center justify-between">
