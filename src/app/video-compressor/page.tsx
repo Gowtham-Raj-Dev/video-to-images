@@ -7,7 +7,7 @@ import { VideoCompressorWorkspace } from "@/components/VideoCompressorWorkspace"
 const tool = getTool("video-compressor")!;
 
 export const metadata: Metadata = pageMetadata({
-  title: `${tool.name} — Reduce Video Size Free`,
+  title: `${tool.name} Without Losing Quality — Free & Private (WhatsApp / Discord)`,
   description: tool.metaDescription,
   path: `/${tool.slug}`,
   keywords: tool.keywords,

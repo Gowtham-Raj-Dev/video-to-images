@@ -119,11 +119,11 @@ export const TOOLS: Tool[] = [
     color: "bg-gradient-to-br from-teal-400 to-emerald-500",
     popular: true,
     short: "Reduce video size online without losing visible quality.",
-    tagline: "Compress MP4, WebM & MOV videos for WhatsApp, email, and the web.",
+    tagline: "Compress MP4, WebM & MOV for Discord (10MB/25MB), WhatsApp & Web without losing quality.",
     description:
-      "Compress MP4, WebM, and MOV videos right inside your browser using WebAssembly FFmpeg (H.264 / x264). Adjust the quality-to-size CRF slider to reduce video file size for WhatsApp, web uploads, or email — zero server uploads and no watermarks.",
+      "Free online video compressor without losing quality — shrink MP4, WebM, and MOV files right inside your browser using WebAssembly FFmpeg (H.264 / x264). Hit Discord, WhatsApp, or email file size limits privately with zero server uploads and no watermarks.",
     metaDescription:
-      "Free online video compressor & shrinker. Reduce MP4, WebM, and MOV file size in your browser with H.264 quality control — no uploads, no watermark.",
+      "Free online video compressor without losing quality. Shrink MP4, WebM & MOV for WhatsApp, Discord or web right in your browser — fast, private, no watermark.",
     keywords: [
       "online video compressor",
       "video compressor online",
