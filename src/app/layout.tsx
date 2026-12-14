@@ -11,6 +11,7 @@ import { OG_IMAGE, SITE } from "@/lib/site";
 import { siteJsonLd } from "@/lib/seo";
 import { ADSENSE_CLIENT, GA_MEASUREMENT_ID } from "@/lib/adsense";
 import Script from "next/script";
+import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -140,6 +141,8 @@ export default function RootLayout({
         ) : null}
         {/* CodeLove Analytics (admin.codelove.in) */}
         <script defer src="https://admin.codelove.in/t.js" />
+        {/* AdMaven Pop + Floater: switch on or off in src/lib/admaven.ts */}
+        {ADMAVEN_SCRIPT ? <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} /> : null}
       </head>
       <body className="min-h-screen flex flex-col font-sans antialiased">
         <JsonLd data={siteJsonLd()} />
