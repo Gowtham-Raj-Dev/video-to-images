@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Mail, MessageSquare, ShieldCheck, Clock } from "lucide-react";
-import { ContactForm } from "@/components/ContactForm";
+import ContactPanel from "@/components/ContactPanel";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -54,7 +54,16 @@ export default function ContactPage() {
           </div>
 
           {/* Form */}
-          <ContactForm />
+          <div className="card p-5 sm:p-8">
+            <ContactPanel
+              site="videotoimages.codelove.in"
+              email={SITE.email}
+              accent="#6366f1"
+              accentInk="#ffffff"
+              ways={false}
+              bugHint="What happened? Add your browser, device and video format (MP4, MOV, WebM…)."
+            />
+          </div>
         </div>
       </section>
     </div>

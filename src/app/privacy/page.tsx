@@ -29,7 +29,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       path="/privacy"
-      updated="October 10, 2026"
+      updated="December 30, 2026"
       intro={`This Privacy Policy explains how ${SITE.name} ("we", "us") handles information when you use our website and browser-based tools. In short: your media files are processed entirely on your own device and are never uploaded to us.`}
       sections={[
         {
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         {
           heading: "When you contact us",
           body: [
-            "The contact form does not send anything to our servers. It opens a draft in your own email app, and nothing is sent until you choose to send that email.",
+            "If you send a message from the contact page, we store your name, email address and message in Google Firebase so we can read it and reply. We use it only for that. To have a message deleted, email us.",
             "If you do email us, we receive your email address and whatever you include in the message, and we use them only to reply to you.",
           ],
         },

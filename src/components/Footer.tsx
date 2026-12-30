@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="border-t border-[color:var(--border)] surface-alt">
       <div className="container-px py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
           {/* Brand */}
           <div className="max-w-xs">
             <Logo />
@@ -31,11 +31,12 @@ export function Footer() {
             title="Company"
             links={[...FOOTER_LINKS.Company, ...FOOTER_LINKS.Legal]}
           />
+          <FooterCol title="Guides" links={GUIDE_LINKS} />
         </div>
 
         {/* CodeLove network */}
         <div className="mt-12 grid gap-10 border-t border-[color:var(--border)] pt-8 lg:grid-cols-[1fr_auto] lg:items-start">
-          <div className="grid gap-8">
+          <div>
             <nav aria-label="CodeLove network">
               <h3 className="text-xs font-bold uppercase tracking-widest text-[color:var(--fg)]">CodeLove network</h3>
               <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-4">
@@ -44,23 +45,6 @@ export function Footer() {
                     <a
                       href={l.href}
                       title={l.title}
-                      target="_blank"
-                      rel="noopener"
-                      className="text-sm text-muted transition-colors hover:text-[color:var(--fg)]"
-                    >
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <nav aria-label="Guides">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-[color:var(--fg)]">Guides</h3>
-              <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                {GUIDE_LINKS.map((l) => (
-                  <li key={l.href}>
-                    <a
-                      href={l.href}
                       target="_blank"
                       rel="noopener"
                       className="text-sm text-muted transition-colors hover:text-[color:var(--fg)]"
